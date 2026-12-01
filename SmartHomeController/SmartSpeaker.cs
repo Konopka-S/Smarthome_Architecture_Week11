@@ -66,18 +66,17 @@ namespace SmartHomeController
             Console.WriteLine($"Volume: {Volume}, Playing: {(IsPlaying ? "YES" : "NO")}");
         }
 
-        // override: adds this device's own values to the CSV line
-        public override string ToCsv()
-        {
-            return $"Speaker,{base.ToCsv()},{Volume},{IsPlaying}";
-        }
-
-
         // override: turning a speaker off also stops the music
         public override void TurnOff()
         {
             base.TurnOff();
             StopMusic();
+        }
+
+        // override: adds this device's own values to the CSV line
+        public override string ToCsv()
+        {
+            return $"Speaker,{base.ToCsv()},{Volume},{IsPlaying}";
         }
 
     }

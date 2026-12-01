@@ -54,6 +54,5 @@ namespace SmartHomeController
         {
             return $"Light,{base.ToCsv()},{Brightness},{Colour}";
         }
-
     }
 }
