@@ -26,7 +26,7 @@ namespace SmartHomeController
             return File.Exists(filePath);
         }
 
-        public void Load()
+        public List<SmartDevice> Load()
         {
             List<SmartDevice> devices = new List<SmartDevice>();
             string[] lines = File.ReadAllLines(filePath);
@@ -34,8 +34,10 @@ namespace SmartHomeController
             foreach (string line in lines)
             {
                 SmartDevice device = FromCsv(line);
-                
+                devices.Add(device);
             }
+
+            return devices;
         }
 
         private SmartDevice FromCsv(string line)
